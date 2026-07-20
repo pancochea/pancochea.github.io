@@ -260,9 +260,12 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; text-transform: none
 .experience-right { margin-left: 54%; }
 .experience-featured { width: 58%; }
 .experience-compact { min-height: 320px; }
-.experience-node { position: absolute; top: 43px; right: -11.7%; z-index: 4; width: 17px; height: 17px; background: var(--paper-light); border: 4px solid var(--coral); border-radius: 50%; box-shadow: 0 0 0 5px var(--paper-light); }
+.experience-node { position: absolute; top: 51px; right: -11.7%; z-index: 4; width: 17px; height: 17px; background: var(--paper-light); border: 4px solid var(--coral); border-radius: 50%; box-shadow: 0 0 0 5px var(--paper-light); }
 .experience-right .experience-node { right: auto; left: -11.7%; }
-.experience-meta { display: flex; margin-bottom: 12px; justify-content: space-between; color: var(--muted); font-size: 8px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+.experience-meta { display: grid; gap: 5px 12px; margin-bottom: 18px; padding-inline: 2px; align-items: center; grid-template-columns: minmax(0, 1fr) auto; text-transform: uppercase; }
+.experience-period { color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 900; line-height: 1.1; letter-spacing: -.015em; }
+.experience-duration { padding: 6px 10px; color: var(--ink-deep); background: var(--lime); border: 1px solid var(--ink); border-radius: 99px; font-size: 9px; font-weight: 900; line-height: 1; letter-spacing: .06em; white-space: nowrap; }
+.experience-place { grid-column: 1 / -1; color: var(--muted); font-size: 8px; font-weight: 850; letter-spacing: .13em; }
 .experience-card { position: relative; padding: 34px; background: var(--paper); border: 1px solid var(--line); transition: transform .25s ease, box-shadow .25s ease; }
 .experience.is-current .experience-card, .experience:hover .experience-card { transform: translateY(-4px) rotate(-.35deg); box-shadow: 9px 9px 0 var(--lime); }
 .experience-card-side { background: var(--blue); color: white; }
@@ -487,7 +490,9 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; text-transform: none
   .timeline-rail a { flex: 0 0 34px; }
   .timeline-canvas { padding-left: 28px; }
   .experience, .experience-featured, .experience-right { width: calc(100% - 4px); min-height: 0; margin: 0 0 75px 4px; }
-  .experience-node, .experience-right .experience-node { top: 38px; left: -36px; }
+  .experience-node, .experience-right .experience-node { top: 48px; left: -36px; }
+  .experience-period { font-size: 15px; }
+  .experience-duration { padding-inline: 8px; font-size: 8px; }
   .experience-card { padding: 27px 23px; }
   .experience-card h3 { font-size: 34px; }
   .organic-line { left: -8px; }
