@@ -205,6 +205,8 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; text-transform: none
 .site-footer-dark { color: var(--paper); background: var(--ink-deep); border-color: rgba(255,255,255,.15); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; }
 .footer-inner a { text-decoration: none; }
+.footer-support { opacity: .58; transition: opacity .2s ease; }
+.footer-support:hover { opacity: 1; }
 
 /* Shared inner-page hero */
 .subhero { min-height: 720px; padding-top: calc(var(--header-height) + 100px); overflow: hidden; }
