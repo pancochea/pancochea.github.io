@@ -1,4 +1,4 @@
-# Me apetece decir cosas para quien le apetezca leerlas
+# Me apetece escribir cosas para quien le guste leerlas
 
 [Blog de Pol Ancochea](https://pancochea.github.io/). GitHub Pages sirve la raíz de main. La web anterior y el CV se conservan únicamente en la rama [cv-original](https://github.com/pancochea/pancochea.github.io/tree/cv-original), fuera de la publicación de Pages. Los archivos del repositorio son públicos.
 
