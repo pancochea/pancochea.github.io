@@ -17,7 +17,12 @@ em{font-weight:390;color:#346859}
 .story{display:grid;grid-template-columns:1.13fr 1fr;gap:5%;align-items:center;border-top:1px solid #bdc9bd;padding:44px 0}
 .story:hover{color:inherit}
 .story img,.hero{width:100%;height:auto;display:block;border-radius:4px}
-.story img{height:100%;object-fit:cover;min-height:320px}
+.story img{height:auto}
+@media(min-width:741px){
+.story:nth-child(odd){grid-template-columns:1fr 1.13fr}
+.story:nth-child(odd) img{grid-column:2;grid-row:1}
+}
+.hero[src="/beyond-llms.webp"]{aspect-ratio:auto}
 .topic{font:650 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#a23a20}
 .story h2{font-size:clamp(35px,3.8vw,49px);margin:18px 0 10px}
 .story p,.lead{color:#435b53;margin:0 0 18px;line-height:1.55}

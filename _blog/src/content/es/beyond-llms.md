@@ -4,7 +4,7 @@ subtitle: "El próximo gran ciclo de la inteligencia artificial: velocidad, late
 description: "Cuando un modelo ya resuelve la tarea, ¿qué cambia si puede hacerlo en el propio dispositivo? De la economía de la inferencia a la robótica."
 date: "2026-12-19"
 category: "Inteligencia artificial"
-cover: "/orbits.webp"
+cover: "/beyond-llms.webp"
 ---
 
 > **Nota sobre el uso de IA:** He utilizado inteligencia artificial para revisar y mejorar la redacción y la estructura de este artículo. No tengo la costumbre de escribir artículos y la IA me ayuda a ordenar mis ideas y facilitar la lectura, evitando la habitual verborrea de ideas inconexas a la que tiendo. He revisado personalmente el texto final y todas las ideas, líneas argumentales e hipótesis que se presentan son mías.

@@ -4,7 +4,7 @@ subtitle: "The next major cycle in artificial intelligence: speed, latency, cost
 description: "Once a model can handle the task, what changes when it can run on the device itself? From the economics of inference to robotics."
 date: "2026-12-19"
 category: "Artificial intelligence"
-cover: "/orbits.webp"
+cover: "/beyond-llms.webp"
 ---
 
 > **A note on the use of AI:** I used AI to review and improve the writing and structure of this article. I don’t write articles very often, and AI helps me organise my thoughts and make them easier to read, sparing readers my usual tendency to ramble from one disconnected idea to the next. I’ve personally reviewed the final text, and all the ideas, lines of reasoning and hypotheses presented here are my own.
