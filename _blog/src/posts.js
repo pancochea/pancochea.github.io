@@ -1,6 +1,6 @@
 export const masthead={
- es:['Me apetece escribir cosas','para quien le guste leerlas'],
- en:['I feel like writing','for anyone who enjoys reading']
+ es:['Me apetece escribir cosas','para quien le apetezca leerlas'],
+ en:['I feel like writing','for anyone who feels like reading']
 }
 export const name=lang=>masthead[lang].join(' ')
 export const home=l=>l==='es'?'/':'/en/'
