@@ -1,6 +1,6 @@
 # Me apetece decir cosas para quien le apetezca leerlas
 
-[Blog de Pol Ancochea](https://pancochea.github.io/). GitHub Pages sirve la raíz de main. Jekyll excluye las carpetas con prefijo de guion bajo, incluido el CV en _cv. La rama cv-original conserva la web anterior. Los archivos del repositorio son públicos.
+[Blog de Pol Ancochea](https://pancochea.github.io/). GitHub Pages sirve la raíz de main. La web anterior y el CV se conservan únicamente en la rama [cv-original](https://github.com/pancochea/pancochea.github.io/tree/cv-original), fuera de la publicación de Pages. Los archivos del repositorio son públicos.
 
 ## Publicar
 
