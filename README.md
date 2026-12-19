@@ -1,53 +1,11 @@
-# Web personal de Pol Ancochea
+# Me apetece decir cosas para quien le apetezca leerlas
 
-CV virtual estático, sin frameworks, dependencias ni proceso de compilación. Está preparado para publicarse directamente en GitHub Pages.
+[Blog de Pol Ancochea](https://pancochea.github.io/). GitHub Pages sirve la raíz de main. Jekyll excluye las carpetas con prefijo de guion bajo, incluido el CV en _cv. La rama cv-original conserva la web anterior. Los archivos del repositorio son públicos.
 
-## Estructura
+## Publicar
 
-- `index.html`: portada y presentación.
-- `profesional.html`: trayectoria profesional con timeline navegable.
-- `proyectos.html`: formación, docencia y proyectos musicales.
-- `styles.css`: diseño, responsive y animaciones.
-- `script.js`: menú móvil, revelado al hacer scroll y timeline orgánico.
+1. Crea un Markdown en `_blog/src/content/es/` y su traducción con el mismo nombre en `_blog/src/content/en/`. Usa el artículo existente como plantilla, con fecha ISO y portada en `_blog/public/`. El nombre del archivo determina la URL.
+2. Para revisar el resultado localmente con Node 24, ejecuta `cd _blog && npm ci && npm run dev`.
+3. Sube los cambios a main. El workflow Rebuild blog genera el HTML, los RSS y el sitemap. Comprueba el despliegue de Pages en Actions.
 
-## Ver en local
-
-Puedes abrir `index.html` directamente o servir la carpeta con:
-
-```powershell
-py -m http.server 8000
-```
-
-Después visita `http://localhost:8000`.
-
-## Publicar en GitHub Pages
-
-1. Sube estos archivos a un repositorio de GitHub.
-2. En **Settings → Pages**, elige **Deploy from a branch**.
-3. Selecciona la rama principal y la carpeta `/ (root)`.
-4. Guarda. GitHub mostrará la URL pública cuando termine el despliegue.
-
-Todas las rutas son relativas, por lo que funcionan tanto en un sitio de usuario (`usuario.github.io`) como en un sitio de proyecto (`usuario.github.io/repositorio`).
-
-## Dominio propio
-
-Sí, GitHub Pages admite dominios personalizados y HTTPS. Cuando tengas el dominio:
-
-1. Añádelo en **Settings → Pages → Custom domain**.
-2. Configura los registros DNS que indique GitHub.
-3. Si publicas desde una rama, GitHub creará un archivo `CNAME` en la raíz. También puedes crearlo manualmente con una sola línea, por ejemplo `www.tudominio.com`.
-4. Activa **Enforce HTTPS** cuando esté disponible.
-
-No se incluye todavía un `CNAME` porque falta decidir el dominio.
-
-## Contenido pendiente de validar
-
-- URL directa del perfil de LinkedIn.
-- URL exacta de TDXS en Spotify; de momento el botón abre una búsqueda por artista y tema.
-- URL de GitHub o una versión actualizada del CV descargable, si se quieren publicar.
-
-El teléfono, la fecha de nacimiento y la dirección completa del PDF se han omitido intencionadamente porque el sitio será público.
-
-## Logotipos
-
-Los logotipos se usan únicamente para identificar las empresas de la trayectoria profesional y pertenecen a sus respectivos titulares. Los recursos proceden de las páginas oficiales de Red Points y Starlab, de archivos públicos de Wikimedia Commons para UAB, Mediapro, Novartis y Hewlett-Packard, y del material proporcionado por Pol para Scytl. SEUBA y Domicili@ se muestran como nombres tipográficos porque no se encontró un recurso oficial estable.
+Para publicar manualmente, ejecuta `cd _blog && npm ci && npm run build && node publish.mjs` desde la raíz y sube los archivos generados junto con las fuentes. Si retiras un artículo, elimina también los directorios estáticos de sus dos versiones antes de subir los cambios.
