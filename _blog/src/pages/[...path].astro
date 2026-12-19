@@ -33,7 +33,7 @@ const Content=p?.Content
 <nav aria-label={pick('Idioma','Language')}>{['es','en'].map(l=>url(l)&&<a lang={l} aria-current={lang===l?'page':undefined} href={url(l)}>{l.toUpperCase()}</a>)}</nav></header>
 <main>
 {!p?<><h1 class="mast">{masthead[lang][0]}{" "}<br/><em>{masthead[lang][1]}</em></h1>
-<p class="tagline">{pick("Sí, tengo un blog en 2026","Yes, I have a blog in 2026")}</p>
+<p class="tagline">{pick("Sí, tengo un blog en 2027","Yes, I have a blog in 2027")}</p>
 <section aria-label={pick('Artículos','Articles')}>
 {list.map(post=><a href={post.url} class="story">
 <img src={post.cover} alt="" width="1200" height="700"/>
