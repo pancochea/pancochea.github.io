@@ -1,5 +1,5 @@
 ---
-import {name,home,posts,date} from '../posts'
+import {masthead,name,home,posts,date} from '../posts'
 import '../style.css'
 export function getStaticPaths(){
  return ['es','en'].flatMap(lang=>[null,...posts.filter(p=>p.lang===lang)].map(p=>({params:{path:(p?.url??home(lang)).slice(1,-1)||undefined},props:{lang,p}})))
@@ -8,7 +8,7 @@ const {lang,p}=Astro.props
 const es=lang==='es', pick=(a,b)=>es?a:b
 const list=posts.filter(a=>a.lang===lang)
 const url=l=>p?posts.find(a=>a.slug===p.slug&&a.lang===l)?.url:home(l)
-const title=p?p.title+' · Pol Ancochea':name+' · Pol Ancochea'
+const title=p?p.title+' · Pol Ancochea':name(lang)+' · Pol Ancochea'
 const abs=x=>new URL(x,Astro.site)
 const feed=home(lang)+'rss.xml'
 const Content=p?.Content
@@ -21,7 +21,7 @@ const Content=p?.Content
 <meta name="description" content={p?.subtitle??list[0].description}/>
 <link rel="canonical" href={abs(url(lang))}/>
 {['es','en'].map(l=>url(l)&&<link rel="alternate" hreflang={l} href={abs(url(l))}/>)}
-<link rel="alternate" type="application/rss+xml" href={feed} title={name}/>
+<link rel="alternate" type="application/rss+xml" href={feed} title={name(lang)}/>
 <link rel="icon" href="/mark.svg"/>
 <meta property="og:type" content={p?'article':'website'}/><meta property="og:title" content={title}/>
 <meta property="og:url" content={abs(url(lang))}/><meta property="og:image" content={abs(p?.cover??list[0].cover)}/>
@@ -32,7 +32,7 @@ const Content=p?.Content
 <header><a class="brand" href={home(lang)}><img width="35" height="35" src="/mark.svg" alt=""/>Pol Ancochea</a>
 <nav aria-label={pick('Idioma','Language')}>{['es','en'].map(l=>url(l)&&<a lang={l} aria-current={lang===l?'page':undefined} href={url(l)}>{l.toUpperCase()}</a>)}</nav></header>
 <main>
-{!p?<><h1 class="mast">Me apetece decir cosas <br/><em>para quien le apetezca leerlas</em></h1>
+{!p?<><h1 class="mast">{masthead[lang][0]}{" "}<br/><em>{masthead[lang][1]}</em></h1>
 <section aria-label={pick('Artículos','Articles')}>
 {list.map(post=><a href={post.url} class="story">
 <img src={post.cover} alt="" width="1200" height="700"/>

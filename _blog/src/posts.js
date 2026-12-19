@@ -1,4 +1,8 @@
-export const name='Me apetece decir cosas para quien le apetezca leerlas'
+export const masthead={
+ es:['Me apetece decir cosas','para quien le apetezca leerlas'],
+ en:['I feel like writing','for anyone who feels like reading']
+}
+export const name=lang=>masthead[lang].join(' ')
 export const home=l=>l==='es'?'/':'/en/'
 export const posts=Object.entries(import.meta.glob('./content/*/*.md',{eager:true})).map(([path,m])=>{
  const [, ,lang,file]=path.split('/')
