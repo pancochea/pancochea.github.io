@@ -8,25 +8,39 @@ const {lang,p}=Astro.props
 const es=lang==='es', pick=(a,b)=>es?a:b
 const list=posts.filter(a=>a.lang===lang)
 const url=l=>p?posts.find(a=>a.slug===p.slug&&a.lang===l)?.url:home(l)
-const title=p?p.title+' · Pol Ancochea':name(lang)+' · Pol Ancochea'
+const title=p?(p.seoTitle??p.title)+' · Pol Ancochea':pick("Pol Ancochea · IA, ingeniería de software y tecnología","Pol Ancochea · AI, software engineering and technology")
+const description=p?(p.seoDescription??p.description):pick("Artículos de opinión de Pol Ancochea sobre inteligencia artificial, sistemas distribuidos y el impacto económico de las decisiones tecnológicas.","Pol Ancochea writes about AI, distributed systems and the economics of technology decisions.")
+const published=p?.published??p?.date
 const abs=x=>new URL(x,Astro.site)
 const feed=home(lang)+'rss.xml'
 const Content=p?.Content
+const canonical=abs(url(lang)).href
+const author={'@type':'Person','@id':abs('/#pol-ancochea').href,name:'Pol Ancochea',url:'https://github.com/pancochea'}
+const schema={
+ '@context':'https://schema.org',
+ '@type':p?'BlogPosting':'WebSite',
+ url:canonical, inLanguage:lang, description, author,
+ ...(p?{headline:p.title,mainEntityOfPage:canonical,image:abs(p.cover).href,
+    datePublished:published,dateCreated:p.date,articleSection:p.category}
+   :{name:name(lang)})
+}
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title}</title>
-<meta name="description" content={p?.subtitle??list[0].description}/>
+<meta name="description" content={description}/>
 <link rel="canonical" href={abs(url(lang))}/>
 {['es','en'].map(l=>url(l)&&<link rel="alternate" hreflang={l} href={abs(url(l))}/>)}
 <link rel="alternate" type="application/rss+xml" href={feed} title={name(lang)}/>
 <link rel="icon" href="/mark.svg"/>
 <meta property="og:type" content={p?'article':'website'}/><meta property="og:title" content={title}/>
 <meta property="og:url" content={abs(url(lang))}/><meta property="og:image" content={abs(p?.cover??list[0].cover)}/>
-<meta property="og:description" content={p?.description??list[0].description}/>
+<meta property="og:description" content={description}/>
 <meta name="twitter:card" content="summary_large_image"/>
+<meta name="author" content="Pol Ancochea"/>
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
 </head>
 <body>
 <header><a class="brand" href={home(lang)}><img width="35" height="35" src="/mark.svg" alt=""/>Pol Ancochea</a>
@@ -35,8 +49,8 @@ const Content=p?.Content
 {!p?<><h1 class="mast">{masthead[lang][0]}{" "}<br/><em>{masthead[lang][1]}</em></h1>
 <p class="tagline">{pick("Sí, tengo un blog en 2027","Yes, I have a blog in 2027")}</p>
 <section aria-label={pick('Artículos','Articles')}>
-{list.map(post=><a href={post.url} class="story">
-<img src={post.cover} alt="" width="1200" height="700"/>
+{list.map((post,i)=><a href={post.url} class="story">
+<img loading={i===0?"eager":"lazy"} src={post.cover} alt="" width="1200" height="700"/>
 <div><div class="topic">{post.category}</div>
 <h2>{post.title}</h2><p>{post.description}</p>
 <div class="meta"><time datetime={post.date}>{date(post)}</time> · {post.minutes} {pick('min de lectura','min read')}</div>
@@ -45,7 +59,7 @@ const Content=p?.Content
 <a class="back" href={home(lang)}>← {pick('Artículos','Articles')}</a>
 <div class="topic">{p.category}</div>
 <h1>{p.title}</h1><p class="lead">{p.subtitle}</p>
-<div class="meta">Pol Ancochea · {date(p)} · {p.minutes} {pick('min de lectura','min read')}</div>
+<div class="meta"><a rel="author" href="https://github.com/pancochea">Pol Ancochea</a> · {p.date!==published && <>{pick('Iniciado el','Started')} <time datetime={p.date}>{date(p)}</time> · </>}{pick('Publicado el','Published')} <time datetime={published}>{date({...p,date:published})}</time> · {p.minutes} {pick('min de lectura','min read')}</div>
 <img class="hero" src={p.cover} alt="" width="1200" height="700"/>
 <div class="copy"><Content/></div>
 <a class="back" href={home(lang)}>← {pick('Volver a la portada','Back to home')}</a>

@@ -1,7 +1,10 @@
 ---
 title: "The Amazon Hypothesis"
+seoTitle: "The Amazon Hypothesis · AI and jobs at Amazon"
+seoDescription: "How AWS growth skews revenue per employee and which measures could reveal whether AI is replacing work at Amazon."
 subtitle: "How Amazon’s unusual position could make it a leading indicator of AI’s impact on employment."
 description: "Amazon develops AI through AWS and uses it across its own operations. What can changes in its workforce tell us about the jobs AI creates and replaces?"
+published: "2026-12-19"
 date: "2026-12-01"
 category: "Artificial intelligence"
 cover: "/the-amazon-hypothesis.webp"
@@ -61,7 +64,7 @@ My hypothesis is that if AI adoption leads to widespread displacement of workers
 
 In June 2025, Amazon CEO Andy Jassy told employees he expected the company’s corporate workforce to shrink over the following few years as a result of efficiency gains from generative AI and agents.
 
-That same month, Amazon announced it had deployed its millionth robot and introduced DeepFleet, a foundation model built using its own logistics data and AWS tools to optimise how its robots move around warehouses.
+That same month, Amazon announced it had deployed its millionth robot and introduced [DeepFleet](https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model), a foundation model built using its own logistics data and AWS tools to optimise how its robots move around warehouses. In [Beyond LLMs](/en/beyond-llms/) I explore how a fleet might divide decisions between individual robots and the system coordinating them.
 
 Here we have a company investing simultaneously in developing AI, applying it across virtually every part of its business and building the physical infrastructure to put some of those capabilities to work in the real world.
 
@@ -86,13 +89,15 @@ Amazon reported the following figures for the third quarter of 2026, compared wi
 | Employees | 1,578,000 | 1,638,000 | +3.8% |
 | Quarterly revenue per employee | $114,176 | $123,287 | +8.0% |
 
-*Source: Amazon’s financial results for the third quarter of 2026. Calculations based on the published figures are my own.*
+Amazon’s headcount includes full-time and part-time employees and excludes contractors and temporary staff.
+
+*Source: [Amazon’s financial results for the third quarter of 2026](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/). Calculations based on the published figures are my own.*
 
 Over this period, Amazon added 60,000 employees while substantially increasing revenue per employee.
 
 These figures also illustrate one of the main methodological problems with my approach.
 
-Of the $21.775 billion in additional quarterly revenue Amazon reported year on year, $12.978 billion came from AWS. Its cloud business accounted for roughly 60% of the increase.
+Of the $21.775 billion in additional quarterly revenue Amazon reported year on year, $12.978 billion came from AWS. Dividing $12.978 billion by $21.775 billion puts AWS’s share of the increase at 59.6%.
 
 The very characteristic that makes Amazon such an interesting company to study introduces a considerable distortion into its consolidated figures.
 

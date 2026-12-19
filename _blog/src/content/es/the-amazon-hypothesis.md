@@ -1,7 +1,10 @@
 ---
 title: "The Amazon Hypothesis"
+seoTitle: "The Amazon Hypothesis · IA y empleo en Amazon"
+seoDescription: "Cómo el crecimiento de AWS distorsiona la facturación por empleado y qué datos permitirían medir la sustitución laboral en Amazon."
 subtitle: "Cómo la posición privilegiada de Amazon puede convertirla en un indicador adelantado del impacto de la inteligencia artificial sobre el empleo."
 description: "Amazon desarrolla IA a través de AWS y la aplica en sus propias operaciones. La evolución de su plantilla puede ayudarnos a medir qué empleos crea y cuáles sustituye."
+published: "2026-12-19"
 date: "2026-12-01"
 category: "Inteligencia artificial"
 cover: "/the-amazon-hypothesis.webp"
@@ -61,7 +64,7 @@ Partiendo de estas premisas, mi hipótesis es que Amazon debería ser una de las
 
 En junio de 2025, Andy Jassy, CEO de Amazon, comunicó a sus empleados que esperaba una reducción de la plantilla corporativa durante los siguientes años como consecuencia de las mejoras de eficiencia derivadas de la utilización de inteligencia artificial generativa y agentes.
 
-Ese mismo mes, Amazon anunció el despliegue de su robot número un millón y presentó DeepFleet, un modelo fundacional desarrollado utilizando sus propios datos logísticos y herramientas de AWS, diseñado para optimizar los desplazamientos de su flota de robots.
+Ese mismo mes, Amazon anunció el despliegue de su robot número un millón y presentó [DeepFleet](https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model), un modelo fundacional desarrollado utilizando sus propios datos logísticos y herramientas de AWS, diseñado para optimizar los desplazamientos de su flota de robots. En [Beyond LLMs](/beyond-llms/) planteo cómo podrían repartirse las decisiones entre cada robot y el sistema que coordina la flota.
 
 Por tanto, disponemos de una empresa que está invirtiendo simultáneamente en el desarrollo de la inteligencia artificial, en su aplicación sobre prácticamente todas las dimensiones de su negocio y en la infraestructura física necesaria para trasladar parte de esas capacidades al mundo real.
 
@@ -86,13 +89,15 @@ En los resultados correspondientes al tercer trimestre de 2026, Amazon publicó 
 | Empleados | 1.578.000 | 1.638.000 | +3,8 % |
 | Facturación trimestral por empleado | 114.176 $ | 123.287 $ | +8,0 % |
 
-*Fuente: resultados financieros de Amazon del tercer trimestre de 2026. Cálculos propios a partir de las cifras publicadas.*
+Amazon incluye en la plantilla a los empleados a tiempo completo y parcial y excluye a los contratistas y al personal temporal.
+
+*Fuente: [resultados financieros de Amazon del tercer trimestre de 2026](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/). Cálculos propios a partir de las cifras publicadas.*
 
 Durante este periodo, Amazon ha incrementado su plantilla en 60.000 empleados, al mismo tiempo que ha incrementado considerablemente su capacidad de generar ingresos por trabajador.
 
 Sin embargo, estos mismos datos permiten identificar uno de los principales problemas metodológicos de mi planteamiento.
 
-De los 21.775 millones de dólares adicionales que Amazon ha facturado durante el trimestre respecto al año anterior, 12.978 millones corresponden a AWS. Aproximadamente un 60 % del incremento de la facturación procede de su negocio cloud.
+De los 21.775 millones de dólares adicionales que Amazon ha facturado durante el trimestre respecto al año anterior, 12.978 millones corresponden a AWS. Si dividimos esos 12.978 millones entre los 21.775 millones de incremento total, vemos que el 59,6 % del crecimiento de la facturación procede de AWS.
 
 Precisamente la característica que hace especialmente interesante a Amazon como objeto de estudio introduce una distorsión considerable en sus resultados agregados.
 

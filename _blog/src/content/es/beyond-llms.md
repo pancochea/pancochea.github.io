@@ -1,5 +1,7 @@
 ---
 title: "Beyond LLMs: The Artificial Intelligence of Things"
+seoTitle: "Beyond LLMs · IA en dispositivos y coste de inferencia"
+seoDescription: "Cuándo compensa ejecutar modelos especializados en la propia máquina y cómo influyen la latencia, el coste y la autonomía en el AIoT."
 subtitle: "El próximo gran ciclo de la inteligencia artificial: velocidad, latencia, coste e inteligencia distribuida."
 description: "Cuando un modelo ya resuelve la tarea, ¿qué cambia si puede hacerlo en el propio dispositivo? De la economía de la inferencia a la robótica."
 date: "2026-12-19"
@@ -17,9 +19,11 @@ Durante los próximos años, creo que los avances más relevantes se producirán
 
 El impacto de la latencia se aprecia especialmente bien cuando utilizamos agentes para interactuar con aplicaciones de escritorio. Para completar una tarea, el agente tiene que interpretar lo que aparece en pantalla, ejecutar una acción y evaluar el resultado antes de continuar. Por pequeña que sea la espera entre una acción y la siguiente, acaba siendo significativa cuando repetimos este proceso decenas de veces.
 
-Un ejemplo reciente de esta evolución es Skydive, presentado por OpenAI en diciembre de 2026. Utilizando el mismo modelo, GPT-6.1 Terra, OpenAI ha conseguido que su sistema de computer use responda 17 veces más rápido y hasta 26 veces más rápido en su modalidad de mayor rendimiento.
+Un ejemplo reciente de esta evolución es [Skydive](https://openai.com/index/meet-skydive/), presentado por OpenAI en diciembre de 2026. Utilizando el mismo modelo, GPT-6.1 Terra, OpenAI ha conseguido que su sistema de computer use responda 17 veces más rápido y hasta 26 veces más rápido en su modalidad de mayor rendimiento.
 
 En el benchmark OSWorld 2.1, esta mejora se traduce en una reducción del tiempo medio de ejecución de una tarea de once minutos a aproximadamente dos, manteniendo un nivel de precisión similar.
+
+Por ejemplo, si un agente hace 20 peticiones consecutivas y la red añade 100 milisegundos de ida y vuelta a cada una, acumula dos segundos de espera solo en comunicaciones. A eso hay que sumarle el tiempo de inferencia.
 
 Lo que me parece especialmente interesante de Skydive es hasta qué punto cambia la experiencia de trabajar con un agente cuando podemos darle instrucciones, observar cómo las ejecuta e intervenir sobre la marcha. En este caso, la mejora se ha conseguido optimizando la arquitectura de ejecución de un modelo que ya era capaz de resolver esas tareas.
 
@@ -55,7 +59,7 @@ En este ejemplo, el robot dispone de toda la información necesaria para resolve
 
 ## Una arquitectura de inteligencia distribuida
 
-Si el robot comunica la incidencia al sistema que coordina el almacén, este puede reorganizar las rutas antes de que el resto de la flota llegue al pasillo. El alcance de la decisión cambia en función de la información de la que dispone cada uno de los componentes.
+Si el robot comunica la incidencia al sistema que coordina el almacén, este puede reorganizar las rutas antes de que el resto de la flota llegue al pasillo. El alcance de la decisión cambia en función de la información de la que dispone cada uno de los componentes. En [The Amazon Hypothesis](/the-amazon-hypothesis/) analizo las implicaciones para el empleo del despliegue de la robótica a esta escala en Amazon.
 
 Desde una perspectiva arquitectónica, me imagino un ecosistema organizado en tres niveles.
 

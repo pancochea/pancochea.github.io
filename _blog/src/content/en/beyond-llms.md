@@ -1,5 +1,7 @@
 ---
 title: "Beyond LLMs: The Artificial Intelligence of Things"
+seoTitle: "Beyond LLMs · On-device AI and inference costs"
+seoDescription: "When does it make sense to run AI locally? A look at latency, inference costs and autonomy in industrial devices."
 subtitle: "The next major cycle in artificial intelligence: speed, latency, cost and distributed intelligence."
 description: "Once a model can handle the task, what changes when it can run on the device itself? From the economics of inference to robotics."
 date: "2026-12-19"
@@ -17,9 +19,11 @@ Over the next few years, I believe the most significant advances will come in th
 
 The impact of latency is particularly apparent when we use agents to interact with desktop applications. To complete a task, an agent has to interpret what’s on the screen, perform an action and assess the result before moving on. Even a small delay between actions adds up when the agent repeats this process dozens of times.
 
-One recent example is Skydive, which OpenAI introduced in December 2026. Using the same model, GPT-6.1 Terra, OpenAI made its computer use system 17 times faster to respond, and up to 26 times faster in its highest-performance mode.
+One recent example is [Skydive](https://openai.com/index/meet-skydive/), which OpenAI introduced in December 2026. Using the same model, GPT-6.1 Terra, OpenAI made its computer use system 17 times faster to respond, and up to 26 times faster in its highest-performance mode.
 
 On the OSWorld 2.1 benchmark, that translates into a drop in average task completion time from eleven minutes to roughly two, with similar accuracy.
+
+For example, if an agent makes 20 sequential requests and each round trip adds 100 milliseconds of network latency, it spends two seconds just waiting for data to travel back and forth. Inference time comes on top of that.
 
 What I find particularly interesting about Skydive is how much the experience of working with an agent changes when we can give it instructions, watch it carry them out and intervene as it works. In this case, the improvement came from optimising the execution architecture around a model that could already perform those tasks.
 
@@ -55,7 +59,7 @@ In this example, the robot has all the information it needs to solve its immedia
 
 ## An architecture for distributed intelligence
 
-If the robot reports the obstruction to the system coordinating the warehouse, that system can reroute the other robots before they reach the aisle. The scope of each decision depends on the information available to each component.
+If the robot reports the obstruction to the system coordinating the warehouse, that system can reroute the other robots before they reach the aisle. The scope of each decision depends on the information available to each component. In [The Amazon Hypothesis](/en/the-amazon-hypothesis/) I look at the implications for employment when a company like Amazon deploys robotics at scale.
 
 From an architectural perspective, I picture an ecosystem organised into three tiers.
 
