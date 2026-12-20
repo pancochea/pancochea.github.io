@@ -1,6 +1,7 @@
 ---
 import {masthead,name,home,posts,date} from '../posts'
 import '../style.css'
+import Analytics from '../Analytics.astro'
 export function getStaticPaths(){
  return ['es','en'].flatMap(lang=>[null,...posts.filter(p=>p.lang===lang)].map(p=>({params:{path:(p?.url??home(lang)).slice(1,-1)||undefined},props:{lang,p}})))
 }
@@ -28,6 +29,7 @@ const schema={
 <!doctype html>
 <html lang={lang}>
 <head>
+{!p && es && <meta name="google-site-verification" content="LuRSuzcxBH_L66BQosBajAi8YGCQFB1Xnt2pxaQEEug"/>}
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title}</title>
 <meta name="description" content={description}/>
@@ -65,5 +67,5 @@ const schema={
 <a class="back" href={home(lang)}>← {pick('Volver a la portada','Back to home')}</a>
 </article>}
 </main>
-<footer><span>© Pol Ancochea</span><a href="https://github.com/pancochea">GitHub</a><a href={feed}>RSS</a></footer>
+<footer><span>© Pol Ancochea</span><a href="https://github.com/pancochea">GitHub</a><a href={feed}>RSS</a><Analytics lang={lang}/></footer>
 </body></html>

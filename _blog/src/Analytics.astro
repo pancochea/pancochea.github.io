@@ -1,0 +1,26 @@
+---
+import {measurementId} from './measurement.js'
+const es=Astro.props.lang==='es'
+const enabled=/^G-[A-Z0-9]{6,20}$/.test(measurementId)
+---
+{enabled && <>
+<button id="privacy" hidden>Cookies</button>
+<section hidden id="stats" data-id={measurementId} aria-labelledby="stats-title" data-nosnippet>
+  <strong id="stats-title">{es?'Cookies de análisis':'Analytics cookies'}</strong>
+  <p>{es?'Si aceptas, Pol Ancochea usará Google Analytics para medir visitas, procedencia y hasta dónde se desplazan los lectores. Puedes cambiar tu decisión en «Cookies» al pie de página.':'With your permission, Pol Ancochea uses Google Analytics to measure visits, traffic sources and scroll depth. Change your choice under Cookies in the footer.'}</p>
+  <details><summary>{es?'Más información':'Details'}</summary>
+  <p>{es?'Google recibe la URL, el sitio de origen, datos del dispositivo y eventos de navegación. Las cookies _ga y _ga_* duran hasta 180 días. Guardamos tu elección en este navegador durante 180 días.':'Google receives the URL, referring site, device information and browsing events. The _ga and _ga_* cookies last up to 180 days. This browser remembers your choice for 180 days.'}
+  <a href="https://policies.google.com/technologies/partner-sites">{es?'Uso de datos por Google':'How Google uses data'}</a></p></details>
+  <div><button id="decline">{es?'Rechazar':'Decline'}</button><button id="allow">{es?'Aceptar':'Accept'}</button></div>
+</section>
+<script is:inline src="/blog-stats.js" defer></script>
+</>}
+<style>
+#privacy{font:inherit;background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline}
+#stats{position:fixed;bottom:1rem;right:4vw;width:min(92vw,440px);max-height:80vh;overflow:auto;z-index:10;padding:22px;border:1px solid #bdc9bd;border-radius:12px;background:#faf8f1;color:#143b33;font:15px/1.5 Inter,sans-serif;box-shadow:0 6px 30px #143b3326;text-align:left}
+#stats p{margin:10px 0}
+#stats summary,#stats a{cursor:pointer;text-decoration:underline}
+#stats div{display:flex;gap:12px;margin-top:16px}
+#stats button{flex:1;background:#143b33;border:0;color:white;border-radius:5px;font:inherit;cursor:pointer;padding:10px}
+:global(footer){flex-wrap:wrap;gap:10px}
+</style>
